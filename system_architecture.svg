@@ -1,0 +1,167 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200" height="1150" viewBox="0 0 1200 1150" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#f8fbff" />
+      <stop offset="100%" stop-color="#eef4fb" />
+    </linearGradient>
+
+    <filter id="cardShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#17304b" flood-opacity="0.12" />
+    </filter>
+
+    <marker id="arrowHead" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#0f172a" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="1150" rx="30" fill="url(#bgGrad)" />
+
+  <!-- Header -->
+  <rect x="60" y="30" width="1080" height="110" rx="28" fill="#ffffff" filter="url(#cardShadow)" />
+  <text x="100" y="80" fill="#0f172a" font-size="34" font-weight="800" dominant-baseline="middle">SWiFT Infrastructure Architecture</text>
+  <text x="100" y="106" fill="#475569" font-size="15" dominant-baseline="middle">Clear architecture overview of IoT hardware, cloud services, secure connectivity, and user interfaces.</text>
+
+  <!-- Layer 1 -->
+  <rect x="60" y="160" width="1080" height="160" rx="28" fill="#ffffff" stroke="#d2dce6" stroke-width="1" filter="url(#cardShadow)" />
+  <text x="100" y="200" fill="#0f172a" font-size="20" font-weight="700">1. IoT Hardware Layer</text>
+  <text x="100" y="224" fill="#56687a" font-size="13">Smart waste bin devices and edge telemetry that feed the cloud.</text>
+
+  <g transform="translate(95, 245)">
+    <rect x="0" y="0" width="300" height="110" rx="24" fill="#f8fafc" stroke="#94a3b8" stroke-width="1" />
+    <text x="20" y="34" fill="#0f172a" font-size="16" font-weight="700">Smart Waste Bin</text>
+    <text x="20" y="58" fill="#475569" font-size="12">• Ultrasonic sensor HC-SR04</text>
+    <text x="20" y="76" fill="#475569" font-size="12">• ESP32 microcontroller</text>
+    <text x="20" y="94" fill="#475569" font-size="12">• Telkomsel IoT SIM</text>
+  </g>
+
+  <g transform="translate(435, 245)">
+    <rect x="0" y="0" width="300" height="110" rx="24" fill="#f8fafc" stroke="#94a3b8" stroke-width="1" />
+    <text x="20" y="34" fill="#0f172a" font-size="16" font-weight="700">IoT Gateway</text>
+    <text x="20" y="58" fill="#475569" font-size="12">• MQTT / HTTPS transport</text>
+    <text x="20" y="76" fill="#475569" font-size="12">• Secure data uplink</text>
+    <text x="20" y="94" fill="#475569" font-size="12">• Telemetry routing</text>
+  </g>
+
+  <g transform="translate(775, 245)">
+    <rect x="0" y="0" width="300" height="110" rx="24" fill="#f8fafc" stroke="#94a3b8" stroke-width="1" />
+    <text x="20" y="34" fill="#0f172a" font-size="16" font-weight="700">Internet</text>
+    <text x="20" y="58" fill="#475569" font-size="12">• 4G / Wi-Fi connectivity</text>
+    <text x="20" y="76" fill="#475569" font-size="12">• Low-latency transport</text>
+    <text x="20" y="94" fill="#475569" font-size="12">• Cloud access</text>
+  </g>
+
+  <!-- Arrows from Layer 1 down (centered under each card) -->
+  <path d="M245 355 L245 385" stroke="#0f172a" stroke-width="2" marker-end="url(#arrowHead)" />
+  <path d="M585 355 L585 385" stroke="#0f172a" stroke-width="2" marker-end="url(#arrowHead)" />
+  <path d="M925 355 L925 385" stroke="#0f172a" stroke-width="2" marker-end="url(#arrowHead)" />
+
+  <!-- Layer 2 -->
+  <rect x="60" y="380" width="1080" height="160" rx="28" fill="#ffffff" stroke="#d2dce6" stroke-width="1" filter="url(#cardShadow)" />
+  <text x="100" y="420" fill="#0f172a" font-size="20" font-weight="700">2. Server &amp; Cloud Layer</text>
+  <text x="100" y="444" fill="#56687a" font-size="13">Central services for analytics, storage, and API orchestration.</text>
+
+  <g transform="translate(95, 470)">
+    <rect x="0" y="0" width="240" height="130" rx="24" fill="#eef3ff" stroke="#c7d2fe" stroke-width="1" />
+    <text x="18" y="34" fill="#1e3a8a" font-size="16" font-weight="700">ML Engine</text>
+    <text x="18" y="60" fill="#475569" font-size="12">• Python / Scikit-learn</text>
+    <text x="18" y="78" fill="#475569" font-size="12">• Route optimization</text>
+    <text x="18" y="96" fill="#475569" font-size="12">• Secure inference</text>
+    <text x="18" y="114" fill="#475569" font-size="12">• JWT / SSL</text>
+  </g>
+
+  <g transform="translate(365, 470)">
+    <rect x="0" y="0" width="240" height="130" rx="24" fill="#eefff3" stroke="#86efac" stroke-width="1" />
+    <text x="18" y="34" fill="#166534" font-size="16" font-weight="700">Firestore</text>
+    <text x="18" y="60" fill="#475569" font-size="12">• Real-time storage</text>
+    <text x="18" y="78" fill="#475569" font-size="12">• Sensor &amp; bin state</text>
+    <text x="18" y="96" fill="#475569" font-size="12">• Timestamp / session</text>
+    <text x="18" y="114" fill="#475569" font-size="12">• Live updates</text>
+  </g>
+
+  <g transform="translate(635, 470)">
+    <rect x="0" y="0" width="240" height="130" rx="24" fill="#fff7ed" stroke="#fdd0a2" stroke-width="1" />
+    <text x="18" y="34" fill="#b45309" font-size="16" font-weight="700">Cloud Storage</text>
+    <text x="18" y="60" fill="#475569" font-size="12">• Historical CSV</text>
+    <text x="18" y="78" fill="#475569" font-size="12">• ML retraining feed</text>
+    <text x="18" y="96" fill="#475569" font-size="12">• Backup &amp; analytics</text>
+  </g>
+
+  <g transform="translate(905, 470)">
+    <rect x="0" y="0" width="240" height="130" rx="24" fill="#eef7ff" stroke="#93c5fd" stroke-width="1" />
+    <text x="18" y="34" fill="#1d4ed8" font-size="16" font-weight="700">API Middleware</text>
+    <text x="18" y="60" fill="#475569" font-size="12">• FastAPI REST API</text>
+    <text x="18" y="78" fill="#475569" font-size="12">• Google Maps API</text>
+    <text x="18" y="96" fill="#475569" font-size="12">• Firebase integration</text>
+    <text x="18" y="114" fill="#475569" font-size="12">• Auth &amp; routing</text>
+  </g>
+
+  <!-- Arrows from Layer 2 down -->
+  <path d="M215 600 L215 630" stroke="#0f172a" stroke-width="2" marker-end="url(#arrowHead)" />
+  <path d="M485 600 L485 630" stroke="#0f172a" stroke-width="2" marker-end="url(#arrowHead)" />
+  <path d="M755 600 L755 630" stroke="#0f172a" stroke-width="2" marker-end="url(#arrowHead)" />
+  <path d="M1025 600 L1025 630" stroke="#0f172a" stroke-width="2" marker-end="url(#arrowHead)" />
+
+  <!-- Layer 3 -->
+  <rect x="60" y="640" width="1080" height="130" rx="28" fill="#ffffff" stroke="#d2dce6" stroke-width="1" filter="url(#cardShadow)" />
+  <text x="90" y="680" fill="#0f172a" font-size="20" font-weight="700">3. Connectivity Layer</text>
+  <text x="90" y="704" fill="#475569" font-size="13">Secure messaging and session binding between mobile devices and cloud services.</text>
+
+  <g transform="translate(90, 730)">
+    <rect x="0" y="0" width="310" height="90" rx="22" fill="#eef2ff" stroke="#93c5fd" stroke-width="1" />
+    <text x="18" y="35" fill="#1d4ed8" font-size="16" font-weight="700">FCM Push Notification</text>
+    <text x="18" y="57" fill="#475569" font-size="12">• Task dispatch</text>
+    <text x="18" y="73" fill="#475569" font-size="12">• Real-time alerts</text>
+  </g>
+
+  <g transform="translate(445, 730)">
+    <rect x="0" y="0" width="310" height="90" rx="22" fill="#ecfdf5" stroke="#86efac" stroke-width="1" />
+    <text x="18" y="35" fill="#166534" font-size="16" font-weight="700">HTTPS + JWT Auth</text>
+    <text x="18" y="57" fill="#475569" font-size="12">• Secure API access</text>
+    <text x="18" y="73" fill="#475569" font-size="12">• Session validation</text>
+  </g>
+
+  <g transform="translate(800, 730)">
+    <rect x="0" y="0" width="240" height="90" rx="22" fill="#f8fafc" stroke="#94a3b8" stroke-width="1" />
+    <text x="18" y="35" fill="#0f172a" font-size="16" font-weight="700">Session Binding</text>
+    <text x="18" y="57" fill="#475569" font-size="12">• Truk &amp; petugas</text>
+  </g>
+
+  <!-- Arrows from Layer 3 down -->
+  <path d="M230 820 L230 850" stroke="#0f172a" stroke-width="2" marker-end="url(#arrowHead)" />
+  <path d="M565 820 L565 850" stroke="#0f172a" stroke-width="2" marker-end="url(#arrowHead)" />
+
+  <!-- Layer 4 -->
+  <rect x="60" y="880" width="1080" height="160" rx="28" fill="#ffffff" stroke="#d2dce6" stroke-width="1" filter="url(#cardShadow)" />
+  <text x="90" y="920" fill="#0f172a" font-size="20" font-weight="700">4. User Interface Layer</text>
+  <text x="90" y="944" fill="#475569" font-size="13">Mobile and web interfaces for operators, admins, and public users.</text>
+
+  <g transform="translate(95, 980)">
+    <rect x="0" y="0" width="320" height="90" rx="18" fill="#fff7f0" stroke="#fcd5b5" stroke-width="1" />
+    <text x="18" y="34" fill="#b45309" font-size="16" font-weight="700">Operator Mobile App</text>
+    <text x="18" y="56" fill="#475569" font-size="12">• Task list &amp; routing</text>
+    <text x="18" y="74" fill="#475569" font-size="12">• Real-time bin status</text>
+  </g>
+
+  <g transform="translate(455, 980)">
+    <rect x="0" y="0" width="320" height="90" rx="18" fill="#f0f9ff" stroke="#cfe8ff" stroke-width="1" />
+    <text x="18" y="34" fill="#1d4ed8" font-size="16" font-weight="700">Admin Dashboard</text>
+    <text x="18" y="56" fill="#475569" font-size="12">• Fleet monitoring</text>
+    <text x="18" y="74" fill="#475569" font-size="12">• Analytics &amp; reports</text>
+  </g>
+
+  <g transform="translate(815, 980)">
+    <rect x="0" y="0" width="240" height="90" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
+    <text x="18" y="34" fill="#0f172a" font-size="16" font-weight="700">Public Portal</text>
+    <text x="18" y="56" fill="#475569" font-size="12">• Collection schedules</text>
+    <text x="18" y="74" fill="#475569" font-size="12">• Transparency &amp; feedback</text>
+  </g>
+
+  <!-- Subtle separators -->
+  <line x1="60" y1="350" x2="1140" y2="350" stroke="#eef4f8" stroke-width="1" />
+  <line x1="60" y1="540" x2="1140" y2="540" stroke="#eef4f8" stroke-width="1" />
+  <line x1="60" y1="720" x2="1140" y2="720" stroke="#eef4f8" stroke-width="1" />
+  <line x1="60" y1="860" x2="1140" y2="860" stroke="#eef4f8" stroke-width="1" />
+
+</svg>

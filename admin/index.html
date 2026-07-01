@@ -1,0 +1,106 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>SWiFT Admin | Portal Login</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#001b44", "primary-container": "#002f6c", "secondary": "#006d43",
+                        "secondary-container": "#75f8b3", "error": "#ba1a1a", "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff", "surface-container-low": "#f5f3f3",
+                        "surface-container-high": "#eae8e7", "surface-container-highest": "#e4e2e2",
+                        "on-surface": "#1b1c1c", "on-surface-variant": "#434750", "background": "#fbf9f8",
+                        "outline-variant": "#c4c6d2"
+                    },
+                    fontFamily: { "headline": ["Manrope", "sans-serif"], "body": ["Inter", "sans-serif"] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #fbf9f8; }
+        .headline-font { font-family: 'Manrope', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #001b44 0%, #002f6c 100%); }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-6">
+    <div class="max-w-4xl w-full bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col md:flex-row min-h-[500px]">
+        
+        <div class="md:w-1/2 gradient-bg text-white p-10 flex flex-col justify-between relative overflow-hidden">
+            <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+            <div class="relative z-10">
+                
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-14 h-14 bg-primary rounded-2xl flex items-center justify-center shadow-lg border border-white/20">
+                        <img src="../logo/logo.png" alt="SWiFT logo" class="w-10 h-10" />
+                    </div>
+                </div>
+
+                <h1 class="headline-font text-3xl font-extrabold mb-2">SWiFT Command Center</h1>
+                <p class="text-blue-200 text-sm leading-relaxed">Smart Waste Forecasting Technology.<br>Sistem Logistik Rute Sampah Pintar Terintegrasi ML Engine.</p>
+            </div>
+            <div class="relative z-10 mt-10">
+                <div class="bg-black/20 p-4 rounded-xl border border-white/10 backdrop-blur-md">
+                    <p class="text-xs font-bold text-blue-300 uppercase tracking-widest mb-1">Status Server Pusat</p>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse"></span>
+                        <span class="text-sm font-semibold">Online & Secured (JWT)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="md:w-1/2 p-10 flex flex-col justify-center bg-white">
+            <div class="mb-8">
+                <h2 class="headline-font text-2xl font-bold text-[#001b44]">Akses Portal Dinas</h2>
+                <p class="text-sm text-gray-500 mt-1">Masukkan kredensial admin Anda untuk melanjutkan.</p>
+            </div>
+            
+            <form onsubmit="prosesLoginAdmin(event)" class="space-y-5">
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-[#001b44] uppercase tracking-wide">NIP / ID Admin</label>
+                    <div class="relative">
+                        <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400">badge</span>
+                        <input type="text" required value="19800512200501" class="w-full pl-11 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:border-[#002f6c] focus:ring-1 focus:ring-[#002f6c] outline-none transition-all">
+                    </div>
+                </div>
+                
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-[#001b44] uppercase tracking-wide">Kata Sandi Sistem</label>
+                    <div class="relative">
+                        <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400">lock</span>
+                        <input type="password" required value="adminsemarang" class="w-full pl-11 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:border-[#002f6c] focus:ring-1 focus:ring-[#002f6c] outline-none transition-all">
+                    </div>
+                </div>
+
+                <div class="pt-4">
+                    <button type="submit" class="w-full bg-[#001b44] hover:bg-[#002f6c] text-white font-bold py-3.5 rounded-xl shadow-lg hover:shadow-xl transition-all flex justify-center items-center gap-2">
+                        <span>Autentikasi Masuk</span>
+                        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                    </button>
+                </div>
+            </form>
+            
+            <p class="text-center text-xs text-gray-400 mt-8">Hanya untuk staf berwenang Dinas Lingkungan Hidup.</p>
+        </div>
+    </div>
+
+    <script>
+        function prosesLoginAdmin(event) {
+            event.preventDefault();
+            // Simulasi verifikasi JWT
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s ease';
+            setTimeout(() => { window.location.href = "dashboard.html"; }, 500);
+        }
+    </script>
+</body>
+</html>
+

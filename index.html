@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>SWiFT Mobile | Masuk Operasional</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#001b44", "primary-container": "#002f6c", "secondary": "#006d43",
+                        "secondary-container": "#75f8b3", "accent-warning": "#fbbc00", "error": "#ba1a1a",
+                        "background": "#fbf9f8", "surface-card": "#ffffff", "on-surface": "#1b1c1c",
+                        "on-surface-variant": "#434750", "outline-variant": "#e4e2e2"
+                    },
+                    fontFamily: { "headline": ["Manrope", "sans-serif"], "body": ["Inter", "sans-serif"] }
+                }
+            }
+        }
+    </script>
+    <style>.app-container { width: min(100%, 480px); max-width: 480px; margin: 0 auto; min-height: 100vh; border-radius: 32px; overflow: hidden; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.15); }</style>
+</head>
+<body class="bg-gray-900 font-body text-on-surface antialiased">
+<div class="app-container bg-background relative flex flex-col justify-between min-h-screen px-6 py-8 shadow-2xl">
+    <div class="w-full text-center pt-8 space-y-2">
+        <div class="w-16 h-16 bg-primary rounded-2xl mx-auto flex items-center justify-center shadow-lg border border-white/20 overflow-hidden">
+            <img src="logo/logo.png" alt="SWiFT logo" class="w-10 h-10" />
+        </div>
+        
+        <div class="space-y-0.5">
+            <h1 class="font-headline font-extrabold text-2xl text-primary tracking-tight">SWiFT Mobile</h1>
+            <p class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider">Sistem Logistik Rute Sampah Pintar</p>
+        </div>
+    </div>
+
+    <main class="w-full my-auto py-6">
+        <form onsubmit="prosesLogin(event)" class="space-y-4">
+            <div class="space-y-1.5">
+                <label class="text-[11px] font-bold text-primary uppercase tracking-wide block pl-1">NIP / ID Petugas</label>
+                <div class="relative flex items-center">
+                    <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-xl">badge</span>
+                    <input type="text" id="nip" required placeholder="Masukkan NIP resmi dinas" value="19980315202604"
+                           class="w-full bg-surface-card border border-outline-variant rounded-xl pl-11 pr-4 py-3 text-xs font-medium text-on-surface focus:border-primary focus:ring-1 focus:ring-primary placeholder-gray-400 shadow-sm transition-all">
+                </div>
+            </div>
+            <div class="space-y-1.5">
+                <label class="text-[11px] font-bold text-primary uppercase tracking-wide block pl-1">Kata Sandi</label>
+                <div class="relative flex items-center">
+                    <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-xl">lock</span>
+                    <input type="password" required placeholder="••••••••" value="pemerintahsmg"
+                           class="w-full bg-surface-card border border-outline-variant rounded-xl pl-11 pr-4 py-3 text-xs font-medium text-on-surface focus:border-primary focus:ring-1 focus:ring-primary placeholder-gray-400 shadow-sm transition-all">
+                </div>
+            </div>
+            <div class="space-y-1.5">
+                <div class="flex justify-between items-center pl-1">
+                    <label class="text-[11px] font-bold text-primary uppercase tracking-wide">Konfirmasi Unit Truk Tugas</label>
+                    <span class="text-[9px] font-extrabold text-secondary bg-green-50 px-1.5 py-0.5 rounded uppercase">Dialokasikan Admin</span>
+                </div>
+                <div class="relative flex items-center">
+                    <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-xl">rv_hookup</span>
+                    <select id="trukSelect" required class="w-full bg-surface-card border border-outline-variant rounded-xl pl-11 pr-4 py-3 text-xs font-semibold text-primary focus:border-primary focus:ring-1 focus:ring-primary shadow-sm appearance-none cursor-pointer">
+                        <option value="Truk Cobalt 01 — (H 1234 XA) [Kapasitas 3.5 T]">Truk Cobalt 01 — (H 1234 XA) (Sektor 4 Semarang Tengah)</option>
+                        <option value="Truk Cobalt 02 — (H 5678 ZA) [Kapasitas 3.5 T]">Truk Cobalt 02 — (H 5678 ZA) (Sektor 2 Candisari)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="bg-blue-50/70 border border-blue-100 p-3.5 rounded-xl flex items-start gap-2.5 mt-2">
+                <input type="checkbox" checked required id="gps_check" class="mt-0.5 text-primary focus:ring-primary h-4 w-4 rounded border-gray-300">
+                <label for="gps_check" class="text-[11px] text-primary-container font-medium leading-relaxed cursor-pointer select-none">
+                    Saya menyetujui untuk <strong>mengaktifkan GPS perangkat</strong> secara terus-menerus selama jam kerja demi sinkronisasi data dengan <em>Command Center</em>.
+                </label>
+            </div>
+            <div class="pt-2">
+                <button type="submit" class="w-full bg-primary hover:bg-primary-container text-white text-xs font-extrabold py-3.5 rounded-xl flex items-center justify-center gap-2 shadow hover:shadow-lg transition-all active:scale-95 uppercase tracking-wider">
+                    <span class="material-symbols-outlined text-base">login</span>
+                    <span>Masuk & Ikat Sesi Truk</span>
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <footer class="w-full text-center space-y-1 pt-4 border-t border-outline-variant/60">
+        <p class="text-[10px] font-bold text-primary uppercase tracking-wide">Dinas Lingkungan Hidup Kota Semarang</p>
+        <p class="text-[9px] text-on-surface-variant">Hak Cipta Dilindungi © 2026 — SWiFT Logistik Infrastruktur</p>
+    </footer>
+</div>
+
+<script>
+    function prosesLogin(event) {
+        event.preventDefault();
+        const select = document.getElementById('trukSelect');
+        const trukFullText = select.value;
+        const namaTruk = trukFullText.split(' — ')[0];
+        const platTruk = trukFullText.split(' — ')[1] ? trukFullText.split(' — ')[1].split(' ')[0] + ' ' + trukFullText.split(' — ')[1].split(' ')[1] : "H 1234 XA";
+        
+        localStorage.setItem('swift_truk_nama', namaTruk);
+        localStorage.setItem('swift_truk_plat', platTruk);
+        
+        alert("Otentikasi Berhasil!\nSesi Anda resmi terikat dengan " + namaTruk + ".");
+        window.location.href = "swift_petugas_mobile.html";
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>SWiFT | Edukasi & Panduan Warga</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            theme: { extend: { colors: { "primary": "#001b44", "secondary": "#006d43", "secondary-container": "#75f8b3", "error": "#ba1a1a", "surface-container-lowest": "#ffffff", "surface-container-low": "#f5f3f3", "outline-variant": "#c4c6d2", "background": "#fbf9f8" }, fontFamily: { "headline": ["Manrope", "sans-serif"], "body": ["Inter", "sans-serif"] } } }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #fbf9f8; }
+        .headline-font { font-family: 'Manrope', sans-serif; }
+        .kinetic-shadow { box-shadow: 0 10px 30px rgba(0, 27, 68, 0.05); }
+    </style>
+</head>
+<body class="text-[#1b1c1c] antialiased flex flex-col min-h-screen">
+
+    <nav class="bg-white text-primary sticky top-0 z-50 shadow-sm border-b border-outline-variant/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center gap-4 cursor-pointer" onclick="window.location.href='public_dashboard.html'">
+                    <div class="w-14 h-14 bg-primary rounded-2xl flex items-center justify-center shadow-md">
+                        <img src="../logo/logo.png" alt="SWiFT logo" class="w-10 h-10" />
+                    </div>
+                    <div>
+                        <h1 class="font-extrabold headline-font text-xl tracking-tight text-primary">Portal Publik <span class="text-secondary">SWiFT</span></h1>
+                        <p class="text-[10px] text-gray-500 uppercase tracking-widest font-bold">Layanan Transparansi Lingkungan</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center gap-8 text-sm font-bold">
+                    <a href="public_dashboard.html" class="text-gray-500 hover:text-primary transition-colors">Live Map</a>
+                    <a href="jadwal.html" class="text-gray-500 hover:text-primary transition-colors">Jadwal Truk</a>
+                    <a href="edukasi.html" class="text-primary border-b-2 border-primary pb-1">Edukasi Warga</a>
+                    <button onclick="window.location.href='index.html'" class="bg-primary hover:bg-[#002f6c] text-white px-5 py-2.5 rounded-xl transition-colors flex items-center gap-2 shadow-md">
+                        <span class="material-symbols-outlined text-sm">login</span> Portal Petugas
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
+        
+        <div class="flex flex-col md:flex-row gap-12 items-center mb-16">
+            <div class="flex-1 space-y-6">
+                <h2 class="text-3xl md:text-5xl font-extrabold headline-font text-primary leading-tight">Bersama Mewujudkan Kota Cerdas Tanpa Sampah Menumpuk</h2>
+                <p class="text-gray-600 leading-relaxed text-lg">Dengan sistem sensor pintar SWiFT, kami menargetkan 0% kasus sampah meluber ke jalan. Pahami bagaimana sistem ini bekerja dan bagaimana Anda bisa membantu.</p>
+            </div>
+            <div class="flex-1 flex justify-center">
+                <div class="w-full max-w-md h-64 bg-surface-container-low rounded-3xl border border-outline-variant/30 flex items-center justify-center relative overflow-hidden">
+                    <span class="material-symbols-outlined text-[120px] text-primary/10">nature_people</span>
+                    <div class="absolute bottom-4 left-4 bg-white/80 backdrop-blur px-4 py-2 rounded-xl text-sm font-bold text-secondary border border-white">#SemarangBersih</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="my-16">
+            <h3 class="text-2xl font-bold headline-font text-primary mb-8 text-center">Bagaimana SWiFT Bekerja?</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+                <div class="hidden md:block absolute top-1/2 left-[10%] right-[10%] h-0.5 bg-gray-200 -translate-y-1/2 z-0"></div>
+                
+                <div class="bg-white p-6 rounded-2xl kinetic-shadow border border-outline-variant/30 relative z-10 text-center">
+                    <div class="w-16 h-16 bg-blue-50 rounded-full mx-auto flex items-center justify-center mb-4 text-primary"><span class="material-symbols-outlined text-3xl">sensors</span></div>
+                    <h4 class="font-bold text-primary mb-2 text-lg">1. Deteksi Sensor (IoT)</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed">Sensor ultrasonik yang dipasang di tutup tong sampah akan mendeteksi tingkat volume sampah di lingkungan Anda 24/7 tanpa henti.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-2xl kinetic-shadow border border-outline-variant/30 relative z-10 text-center">
+                    <div class="w-16 h-16 bg-blue-50 rounded-full mx-auto flex items-center justify-center mb-4 text-primary"><span class="material-symbols-outlined text-3xl">smart_toy</span></div>
+                    <h4 class="font-bold text-primary mb-2 text-lg">2. AI Memprioritaskan</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed">Sistem Machine Learning (AI) kami menganalisis data sensor. Tong yang sudah menyentuh angka 80% akan otomatis diprioritaskan ke rute terdekat.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl kinetic-shadow border border-outline-variant/30 relative z-10 text-center">
+                    <div class="w-16 h-16 bg-secondary-container rounded-full mx-auto flex items-center justify-center mb-4 text-secondary"><span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">local_shipping</span></div>
+                    <h4 class="font-bold text-primary mb-2 text-lg">3. Truk Meluncur</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed">Sopir DLH menerima instruksi rute spesifik di aplikasi SWiFT mobile, memastikan sampah diangkut sebelum tong sampah overload.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-primary rounded-3xl p-8 md:p-12 text-white relative overflow-hidden mt-16 shadow-2xl">
+            <div class="absolute -right-10 -top-10 text-white/5"><span class="material-symbols-outlined text-[200px]" style="font-variation-settings: 'FILL' 1;">recycling</span></div>
+            <div class="relative z-10">
+                <h3 class="text-2xl font-bold headline-font mb-6">Peran Serta Warga Sangat Dibutuhkan</h3>
+                <ul class="space-y-4">
+                    <li class="flex gap-4 items-start">
+                        <span class="material-symbols-outlined text-secondary-container bg-white/10 p-2 rounded-lg">delete_outline</span>
+                        <div>
+                            <p class="font-bold">Jangan Buang di Luar Area Tong</p>
+                            <p class="text-sm text-blue-200 mt-1">Sensor hanya bisa mendeteksi volume sampah di DALAM tong. Menumpuk sampah plastik di luar tong membuat sistem gagal menjadwalkan penjemputan darurat.</p>
+                        </div>
+                    </li>
+                    <li class="flex gap-4 items-start">
+                        <span class="material-symbols-outlined text-secondary-container bg-white/10 p-2 rounded-lg">report_problem</span>
+                        <div>
+                            <p class="font-bold">Lapor Jika Sensor Terlihat Rusak</p>
+                            <p class="text-sm text-blue-200 mt-1">Alat IoT kami (kotak kecil di bawah tutup tong) membutuhkan daya. Jika Anda melihat kabel terputus, segera laporkan ke RT setempat.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-white border-t border-outline-variant/30 py-6 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="flex items-center justify-center gap-2 mb-2 text-primary">
+                <div class="w-6 h-6 bg-primary rounded-md flex items-center justify-center">
+                    <img src="../logo/logo.png" alt="SWiFT logo" class="w-10 h-10" />
+                </div>
+                <span class="font-extrabold headline-font">Smart Waste Forecasting Technology</span>
+            </div>
+            <p class="text-xs text-gray-500">Â© 2026 Inovasi Pelayanan Publik SWiFT.</p>
+        </div>
+    </footer>
+</body>
+</html>
+

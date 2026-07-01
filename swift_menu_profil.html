@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>SWiFT Mobile | Profil Petugas</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght=500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#001b44", "secondary": "#006d43", "error": "#ba1a1a",
+                        "background": "#fbf9f8", "surface-card": "#ffffff", "on-surface-variant": "#434750", "outline-variant": "#e4e2e2"
+                    },
+                    fontFamily: { "headline": ["Manrope", "sans-serif"], "body": ["Inter", "sans-serif"] }
+                }
+            }
+        }
+    </script>
+    <style>.app-container { width: min(100%, 480px); max-width: 480px; margin: 0 auto; min-height: 100vh; border-radius: 32px; overflow: hidden; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.15); }</style>
+</head>
+<body class="bg-gray-900 font-body text-on-surface antialiased">
+<div class="app-container bg-background relative flex flex-col min-h-screen pb-24 shadow-2xl">
+    <header class="sticky top-0 z-50 bg-white border-b px-5 py-4"><h1 class="font-headline font-bold text-lg text-primary">Profil Pengguna</h1></header>
+
+    <main class="flex-1 px-5 pt-4 space-y-5 overflow-y-auto">
+        <section class="bg-surface-card p-5 rounded-xl border shadow-sm flex items-center gap-4">
+            <div class="w-16 h-16 rounded-full border-2 border-primary overflow-hidden">
+                <img alt="Foto Resmi" class="w-full h-full object-cover" src="https://i.pravatar.cc/150?img=11"/>
+            
+            </div>
+            <div><h2 class="font-headline text-base font-extrabold text-primary">Ahmad Saputra</h2><p class="text-xs text-on-surface-variant">NIP. 19980315202604</p></div>
+        </section>
+
+        <section class="space-y-2.5">
+            <h3 class="font-headline font-bold text-xs text-primary uppercase pl-1">Armada Truk Terikat</h3>
+            <div class="bg-surface-card p-4 rounded-xl border shadow-sm">
+                <h4 id="profileTrukNama" class="text-xs font-bold text-primary">Truk Cobalt 01</h4>
+                <p id="profileTrukPlat" class="text-[10px] text-on-surface-variant font-medium">No. Polisi: H 1234 XA</p>
+            </div>
+        </section>
+
+        <button onclick="prosesLogout()" class="w-full bg-white text-error border-2 border-error/20 text-xs font-extrabold py-3.5 rounded-xl uppercase tracking-wider shadow-sm">Keluar dari Sesi Tugas</button>
+    </main>
+
+    <nav class="absolute bottom-0 left-0 right-0 bg-white border-t px-6 py-3 flex justify-between items-center z-50">
+        <a class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary" href="swift_petugas_mobile.html"><span class="material-symbols-outlined">local_shipping</span><span class="text-[10px] uppercase">Tugas</span></a>
+        <a class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary" href="swift_peta_rute_mobile.html"><span class="material-symbols-outlined">map</span><span class="text-[10px] uppercase">Peta Rute</span></a>
+        <a class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary" href="swift_menu_riwayat.html"><span class="material-symbols-outlined">analytics</span><span class="text-[10px] uppercase">Riwayat</span></a>
+        <a class="flex flex-col items-center gap-0.5 text-secondary" href="#"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span><span class="text-[10px] font-bold uppercase">Profil</span></a>
+    </nav>
+</div>
+<script>
+    document.getElementById('profileTrukNama').innerText = localStorage.getItem('swift_truk_nama') || "Truk Cobalt 01";
+    document.getElementById('profileTrukPlat').innerText = "No. Polisi: " + (localStorage.getItem('swift_truk_plat') || "H 1234 XA");
+
+    function prosesLogout() {
+        if (confirm("Apakah Anda yakin ingin melepaskan ikatan armada truk?")) {
+            localStorage.clear();
+            window.location.href = "index.html";
+        }
+    }
+</script>
+</body>
+</html>

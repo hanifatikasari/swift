@@ -1,0 +1,153 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>SWiFT Command Center | Data IoT</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#001b44", "primary-container": "#002f6c", "secondary": "#006d43",
+                        "secondary-container": "#75f8b3", "error": "#ba1a1a", "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff", "surface-container-low": "#f5f3f3",
+                        "surface-container-high": "#eae8e7", "surface-container-highest": "#e4e2e2",
+                        "on-surface": "#1b1c1c", "on-surface-variant": "#434750", "background": "#fbf9f8",
+                        "outline-variant": "#c4c6d2"
+                    },
+                    fontFamily: { "headline": ["Manrope", "sans-serif"], "body": ["Inter", "sans-serif"] }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        body { font-family: 'Inter', sans-serif; background-color: #fbf9f8; }
+        .headline-font { font-family: 'Manrope', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .glass-panel { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); }
+        .kinetic-shadow { box-shadow: 0 20px 40px rgba(0, 27, 68, 0.06); }
+        .gradient-active { background: linear-gradient(135deg, #001b44 0%, #002f6c 100%); }
+        .sidebar-hover-gradient:hover { background: linear-gradient(135deg, #001b44 0%, #002f6c 100%); color: white; }
+    </style>
+</head>
+<body class="text-on-surface antialiased">
+<div class="relative flex h-screen w-full flex-col bg-background">
+    <header class="flex items-center justify-between border-b border-outline-variant/30 bg-white px-6 py-3 lg:px-10 z-20">
+        <div class="flex items-center gap-3 text-primary">
+            <div class="w-14 h-14 bg-primary rounded-2xl mx-auto flex items-center justify-center">
+                <img src="../logo/logo.png" alt="SWiFT logo" class="w-10 h-10" />
+            </div>
+            <h2 class="text-primary text-xl font-extrabold leading-tight tracking-[-0.015em] headline-font">SWiFT Command Center</h2>
+        </div>
+        <div class="flex items-center gap-3">
+            <div class="text-right"><p class="text-sm font-bold text-primary">Admin DLH</p><p class="text-[10px] text-gray-500">NIP. 19800512200501</p></div>
+            <img alt="Admin" class="w-10 h-10 rounded-full border-2 border-outline-variant" src="https://ui-avatars.com/api/?name=Admin+DLH&background=001b44&color=fff"/>
+        </div>
+    </header>
+
+    <main class="flex flex-1 flex-col lg:flex-row h-[calc(100vh-64px)]">
+        <aside class="hidden lg:flex w-64 flex-col bg-surface-container-lowest border-r border-outline-variant/30 p-4 justify-between z-10">
+            <div class="flex flex-col gap-6">
+                <div class="flex flex-col">
+                    <h1 class="text-on-surface text-base font-bold headline-font uppercase tracking-wider">Pantau Semar</h1>
+                    <p class="text-on-surface-variant text-xs font-normal">Terminal Operasional Pusat</p>
+                </div>
+                  <nav class="flex flex-col gap-1">
+                    <div onclick="window.location.href='dashboard.html'" class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant sidebar-hover-gradient transition-colors duration-200 cursor-pointer">
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+                        <p class="text-sm font-semibold">Live Monitoring</p>
+                       </div>
+                    
+                    <div onclick="window.location.href='admin_iot.html'" class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant sidebar-hover-gradient transition-colors duration-200 cursor-pointer">
+                        <span class="material-symbols-outlined">delete_sweep</span>
+                         <p class="text-sm font-medium">Data IoT Bin</p>
+                    </div>
+                        
+                    <div onclick="window.location.href='admin_armada.html'" class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant sidebar-hover-gradient transition-colors duration-200 cursor-pointer">
+                        <span class="material-symbols-outlined">local_shipping</span>
+                          <p class="text-sm font-medium">Kelola Armada</p>
+                    </div>
+                        
+                    <div onclick="window.location.href='admin_petugas.html'" class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant sidebar-hover-gradient transition-colors duration-200 cursor-pointer">
+                        <span class="material-symbols-outlined">badge</span>
+                        <p class="text-sm font-medium">Manajemen Petugas</p>
+                    </div>
+                        
+                    <div onclick="window.location.href='admin_log.html'" class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant sidebar-hover-gradient transition-colors duration-200 cursor-pointer">
+                        <span class="material-symbols-outlined">history</span>
+                        <p class="text-sm font-medium">Log Transaksi</p>
+                    </div>
+               </nav>
+            </div>
+            <div class="p-4 bg-error-container text-error rounded-xl kinetic-shadow cursor-pointer hover:bg-error hover:text-white transition-colors" onclick="window.location.href='index.html'">
+                <div class="flex items-center gap-2 justify-center">
+                    <span class="material-symbols-outlined text-sm">logout</span>
+                    <p class="text-xs font-bold headline-font uppercase tracking-wider">Keluar Sesi</p>
+                </div>
+            </div>
+        </aside>
+
+        <div class="flex-1 flex flex-col overflow-y-auto bg-background p-6 pb-8">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold headline-font text-primary">Log Transaksi & Riwayat Pengangkutan</h2>
+                <div class="flex gap-3">
+                    <input type="date" class="px-4 py-2 bg-white border border-gray-200 rounded-lg text-sm text-gray-600">
+                    <span class="text-gray-400 py-2">-</span>
+                    <input type="date" class="px-4 py-2 bg-white border border-gray-200 rounded-lg text-sm text-gray-600">
+                    <button class="bg-primary hover:bg-[#002f6c] text-white px-5 py-2 rounded-lg text-sm font-bold flex items-center gap-2 shadow ml-2 transition-colors">
+                        Export CSV <span class="material-symbols-outlined text-sm">download</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl border border-outline-variant/30 shadow-sm overflow-hidden">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-gray-50 border-b border-outline-variant/30 text-xs uppercase text-gray-500">
+                        <tr><th class="p-4">Tanggal & Waktu Selesai</th><th class="p-4">Armada & Petugas</th><th class="p-4">Total Muatan</th><th class="p-4">Siklus Rute</th><th class="p-4">Kendala Lapangan</th><th class="p-4 text-right">Aksi</th></tr>
+                    </thead>
+                    <tbody class="divide-y divide-outline-variant/10">
+                        <tr class="hover:bg-gray-50">
+                            <td class="p-4"><p class="font-bold text-primary">08 Juni 2026</p><p class="text-xs text-secondary font-bold">14:20 WIB</p></td>
+                            <td class="p-4"><p class="font-bold text-primary">Truk Cobalt 01</p><p class="text-xs text-gray-500">Ahmad Saputra</p></td>
+                            <td class="p-4 font-extrabold text-primary">3.5 Ton</td>
+                            <td class="p-4"><span class="bg-blue-100 text-blue-700 px-2.5 py-1 rounded text-xs font-bold">12 Titik RT</span></td>
+                            <td class="p-4"><span class="text-secondary font-medium"><span class="material-symbols-outlined text-[12px] align-middle">check_circle</span> Aman (Selesai)</span></td>
+                            <td class="p-4 text-right flex justify-end gap-1">
+                                <button onclick="alert('Membuka Map Route Histori...')" class="text-primary hover:bg-gray-100 p-1.5 rounded bg-gray-50 border border-gray-200"><span class="material-symbols-outlined">visibility</span></button>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="p-4"><p class="font-bold text-primary">08 Juni 2026</p><p class="text-xs text-secondary font-bold">11:00 WIB</p></td>
+                            <td class="p-4"><p class="font-bold text-primary">Truk Rhino 01</p><p class="text-xs text-gray-500">Budi Waseso</p></td>
+                            <td class="p-4 font-extrabold text-primary">3.4 Ton</td>
+                            <td class="p-4"><span class="bg-blue-100 text-blue-700 px-2.5 py-1 rounded text-xs font-bold">8 Titik RT</span></td>
+                            <td class="p-4"><span class="text-amber-600 font-bold bg-amber-50 px-2 py-0.5 rounded border border-amber-200 text-xs">Jalan Ditutup (Sektor 2)</span></td>
+                            <td class="p-4 text-right flex justify-end gap-1">
+                                <button class="text-primary hover:bg-gray-100 p-1.5 rounded bg-gray-50 border border-gray-200"><span class="material-symbols-outlined">visibility</span></button>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="p-4"><p class="font-bold text-primary">07 Juni 2026</p><p class="text-xs text-secondary font-bold">15:45 WIB</p></td>
+                            <td class="p-4"><p class="font-bold text-primary">Truk Cobalt 01</p><p class="text-xs text-gray-500">Ahmad Saputra</p></td>
+                            <td class="p-4 font-extrabold text-primary">2.9 Ton</td>
+                            <td class="p-4"><span class="bg-blue-100 text-blue-700 px-2.5 py-1 rounded text-xs font-bold">10 Titik RT</span></td>
+                            <td class="p-4"><span class="text-secondary font-medium"><span class="material-symbols-outlined text-[12px] align-middle">check_circle</span> Aman (Selesai)</span></td>
+                            <td class="p-4 text-right flex justify-end gap-1">
+                                <button class="text-primary hover:bg-gray-100 p-1.5 rounded bg-gray-50 border border-gray-200"><span class="material-symbols-outlined">visibility</span></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>
+
